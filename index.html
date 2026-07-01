@@ -58,8 +58,8 @@
         display: grid;
         width: min(1120px, calc(100% - 36px));
         margin: 0 auto;
-        gap: 26px;
-        padding: 54px 0 34px;
+        gap: 18px;
+        padding: 42px 0 30px;
       }
 
       .eyebrow {
@@ -91,44 +91,106 @@
         font-size: 1.08rem;
       }
 
-      .top-grid {
+      .guide-shell {
         display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 10px;
-      }
-
-      .top-grid a {
-        display: block;
-        min-height: 72px;
-        border: 1px solid rgba(255, 255, 255, 0.18);
-        border-radius: var(--radius);
-        background: rgba(255, 255, 255, 0.08);
-        color: #fff;
-        padding: 12px;
-        text-decoration: none;
-      }
-
-      .top-grid span {
-        display: block;
-        color: rgba(255, 255, 255, 0.66);
-        font-size: 0.82rem;
-        font-weight: 600;
-        margin-top: 4px;
-      }
-
-      main {
+        grid-template-columns: 280px minmax(0, 1fr);
+        align-items: start;
+        gap: 24px;
         width: min(1120px, calc(100% - 36px));
         margin: 0 auto;
         padding: 28px 0 58px;
       }
 
-      section {
-        border-top: 1px solid var(--line);
-        padding: 34px 0;
+      .sidebar {
+        position: sticky;
+        top: 18px;
       }
 
-      section:first-child {
-        border-top: 0;
+      .sidebar-panel {
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: rgba(255, 255, 255, 0.9);
+        box-shadow: var(--shadow);
+        padding: 14px;
+      }
+
+      .sidebar-title {
+        margin: 0 0 10px;
+        color: var(--muted);
+        font-size: 0.76rem;
+        font-weight: 900;
+        text-transform: uppercase;
+      }
+
+      .topic-nav {
+        display: grid;
+        gap: 6px;
+      }
+
+      .topic-button {
+        width: 100%;
+        border: 1px solid transparent;
+        border-radius: var(--radius);
+        background: transparent;
+        color: var(--ink);
+        cursor: pointer;
+        font: inherit;
+        padding: 10px 11px;
+        text-align: left;
+      }
+
+      .topic-button:hover,
+      .topic-button:focus-visible {
+        border-color: var(--line);
+        background: var(--surface-2);
+        outline: none;
+      }
+
+      .topic-button[aria-current="page"] {
+        border-color: rgba(49, 95, 69, 0.28);
+        background: #e3ece2;
+        color: var(--primary-2);
+      }
+
+      .topic-button strong,
+      .topic-button span {
+        display: block;
+      }
+
+      .topic-button strong {
+        font-size: 0.95rem;
+        line-height: 1.2;
+      }
+
+      .topic-button span {
+        color: var(--muted);
+        font-size: 0.78rem;
+        font-weight: 650;
+        margin-top: 3px;
+      }
+
+      .content-shell {
+        min-width: 0;
+      }
+
+      .mobile-topic-control {
+        display: none;
+      }
+
+      .topic-section {
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: rgba(255, 255, 255, 0.82);
+        box-shadow: var(--shadow);
+        padding: 28px;
+      }
+
+      .topic-section[hidden] {
+        display: none;
+      }
+
+      .topic-section + .topic-section {
+        margin-top: 0;
       }
 
       h2 {
@@ -264,15 +326,83 @@
       }
 
       @media (max-width: 860px) {
-        .top-grid,
         .flow,
         .two-col {
           grid-template-columns: 1fr;
         }
 
         .hero,
-        main {
+        .guide-shell {
           width: min(100% - 24px, 1120px);
+        }
+
+        .guide-shell {
+          grid-template-columns: 1fr;
+          gap: 14px;
+          padding-top: 14px;
+        }
+
+        .sidebar {
+          position: static;
+        }
+
+        .sidebar-panel {
+          padding: 12px;
+        }
+
+        .topic-nav {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .topic-button {
+          min-height: 64px;
+        }
+
+        .topic-section {
+          padding: 20px;
+        }
+      }
+
+      @media (max-width: 560px) {
+        .hero {
+          padding: 30px 0 22px;
+        }
+
+        h1 {
+          font-size: 2.1rem;
+        }
+
+        .sidebar-panel {
+          display: none;
+        }
+
+        .mobile-topic-control {
+          display: grid;
+          gap: 7px;
+          border: 1px solid var(--line);
+          border-radius: var(--radius);
+          background: var(--surface);
+          box-shadow: var(--shadow);
+          margin-bottom: 12px;
+          padding: 12px;
+        }
+
+        .mobile-topic-control label {
+          color: var(--muted);
+          font-size: 0.76rem;
+          font-weight: 900;
+          text-transform: uppercase;
+        }
+
+        .mobile-topic-control select {
+          width: 100%;
+          min-height: 42px;
+          border: 1px solid var(--line);
+          border-radius: var(--radius);
+          background: #fff;
+          color: var(--ink);
+          font: inherit;
+          padding: 8px 10px;
         }
       }
     </style>
@@ -287,17 +417,40 @@
             A reusable checklist for creating a project, connecting a repo, routing domains through Cloudflare, adding custom labels for subdomains, and wiring GitHub Actions to deploy through Coolify webhooks.
           </p>
         </div>
-        <nav class="top-grid" aria-label="Guide sections">
-          <a href="#new-project">New Project<span>App, build pack, ports</span></a>
-          <a href="#domains">Domains<span>Cloudflare, tunnel, labels</span></a>
-          <a href="#actions">Auto Deploy<span>Tokens, secrets, workflow</span></a>
-          <a href="#servers">Servers<span>SSH, keys, private repos</span></a>
-        </nav>
       </div>
     </header>
 
-    <main>
-      <section id="quick-flow">
+    <main class="guide-shell">
+      <aside class="sidebar" aria-label="Guide topics">
+        <div class="sidebar-panel">
+          <p class="sidebar-title">Topics</p>
+          <nav class="topic-nav" aria-label="Guide topics">
+            <button class="topic-button" type="button" data-topic="quick-flow"><strong>Quick Flow</strong><span>How the pieces fit</span></button>
+            <button class="topic-button" type="button" data-topic="new-project"><strong>New Project</strong><span>App, build pack, ports</span></button>
+            <button class="topic-button" type="button" data-topic="domains"><strong>Domains</strong><span>Cloudflare and labels</span></button>
+            <button class="topic-button" type="button" data-topic="actions"><strong>Auto Deploy</strong><span>Tokens and workflows</span></button>
+            <button class="topic-button" type="button" data-topic="servers"><strong>Servers</strong><span>SSH and private repos</span></button>
+            <button class="topic-button" type="button" data-topic="pages"><strong>GitHub Pages</strong><span>Publish this guide</span></button>
+            <button class="topic-button" type="button" data-topic="references"><strong>References</strong><span>Official docs</span></button>
+          </nav>
+        </div>
+      </aside>
+
+      <div class="content-shell">
+        <div class="mobile-topic-control">
+          <label for="topicSelect">Topic</label>
+          <select id="topicSelect" aria-label="Guide topic">
+            <option value="quick-flow">Quick Flow</option>
+            <option value="new-project">New Project</option>
+            <option value="domains">Domains</option>
+            <option value="actions">Auto Deploy</option>
+            <option value="servers">Servers</option>
+            <option value="pages">GitHub Pages</option>
+            <option value="references">References</option>
+          </select>
+        </div>
+
+      <section id="quick-flow" class="topic-section">
         <h2>Quick Flow</h2>
         <p>Use this as the mental model before touching settings. Coolify receives traffic from Cloudflare, routes it by hostname or path, builds the app from Git, and redeploys when GitHub Actions calls the deploy webhook.</p>
         <div class="flow" aria-label="Deployment flow">
@@ -309,7 +462,7 @@
         </div>
       </section>
 
-      <section id="new-project">
+      <section id="new-project" class="topic-section" hidden>
         <h2>Create The Coolify Project</h2>
         <ol>
           <li>Create or choose a Coolify project and environment, usually something like <code>production</code>.</li>
@@ -345,7 +498,7 @@ Container port: 3000</code></pre>
         </div>
       </section>
 
-      <section id="domains">
+      <section id="domains" class="topic-section" hidden>
         <h2>Domains, Cloudflare, And Local IPs</h2>
         <p>
           Point Cloudflare at the local IP address of the machine doing the work, not just <code>localhost</code>. <code>localhost</code> can work when the tunnel runs on the same machine, but a LAN IP makes it obvious which box is receiving the traffic.
@@ -408,7 +561,7 @@ traefik.http.services.myapp-api.loadbalancer.server.port=3000</code></pre>
         </div>
       </section>
 
-      <section id="actions">
+      <section id="actions" class="topic-section" hidden>
         <h2>Enable GitHub Actions Auto Deploy</h2>
         <p>Coolify can redeploy when GitHub Actions calls the app's deploy webhook. This is useful when you want GitHub to run checks first, then tell Coolify to pull and deploy.</p>
 
@@ -474,7 +627,7 @@ jobs:
         <p>If the repo has tests or a build step, add those before the deploy step so Coolify only deploys known-good commits.</p>
       </section>
 
-      <section id="servers">
+      <section id="servers" class="topic-section" hidden>
         <h2>Add A New Server To Coolify</h2>
         <p>Adding a server requires SSH access from Coolify to the new server. Make sure SSH is installed, running, reachable, and configured for key authentication.</p>
 
@@ -507,7 +660,7 @@ sudo chmod 600 /root/.ssh/authorized_keys</code></pre>
         </ul>
       </section>
 
-      <section id="pages">
+      <section id="pages" class="topic-section" hidden>
         <h2>Deploy This Guide To GitHub Pages</h2>
         <ol>
           <li>Create a GitHub repository for this guide.</li>
@@ -518,7 +671,7 @@ sudo chmod 600 /root/.ssh/authorized_keys</code></pre>
         </ol>
       </section>
 
-      <section id="references">
+      <section id="references" class="topic-section" hidden>
         <h2>References</h2>
         <ul>
           <li><a href="https://coolify.io/docs/applications/ci-cd/github/actions">Coolify GitHub Actions deploy docs</a></li>
@@ -532,6 +685,43 @@ sudo chmod 600 /root/.ssh/authorized_keys</code></pre>
       <footer>
         <p>Keep this guide generic. Put project-specific domains, ports, UUIDs, and secrets in each repository's private notes or GitHub Actions secrets.</p>
       </footer>
+      </div>
     </main>
+    <script>
+      const topicButtons = Array.from(document.querySelectorAll(".topic-button"));
+      const topicSections = Array.from(document.querySelectorAll(".topic-section"));
+      const topicSelect = document.getElementById("topicSelect");
+      const topicIds = topicSections.map(section => section.id);
+
+      function showTopic(id, updateHash = true) {
+        const nextId = topicIds.includes(id) ? id : "quick-flow";
+
+        topicSections.forEach(section => {
+          section.hidden = section.id !== nextId;
+        });
+
+        topicButtons.forEach(button => {
+          const isActive = button.dataset.topic === nextId;
+          button.setAttribute("aria-current", isActive ? "page" : "false");
+        });
+
+        if (topicSelect) topicSelect.value = nextId;
+        if (updateHash) history.replaceState(null, "", `#${nextId}`);
+      }
+
+      topicButtons.forEach(button => {
+        button.addEventListener("click", () => showTopic(button.dataset.topic));
+      });
+
+      if (topicSelect) {
+        topicSelect.addEventListener("change", event => showTopic(event.target.value));
+      }
+
+      window.addEventListener("hashchange", () => {
+        showTopic(window.location.hash.replace("#", ""), false);
+      });
+
+      showTopic(window.location.hash.replace("#", ""), false);
+    </script>
   </body>
 </html>
