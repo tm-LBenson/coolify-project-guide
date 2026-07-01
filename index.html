@@ -3,25 +3,24 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Coolify Project Setup Guide</title>
+    <title>Coolify Setup Notes</title>
     <meta
       name="description"
-      content="A general checklist for creating new Coolify projects, wiring Cloudflare routes, setting custom labels, and enabling GitHub Actions deploy webhooks."
+      content="Notes for creating Coolify projects, routing Cloudflare hostnames, setting custom labels, and deploying from GitHub Actions."
     />
     <style>
       :root {
-        --bg: #f5f7f4;
+        --bg: #f6f7f5;
         --surface: #ffffff;
-        --surface-2: #edf2ec;
+        --surface-2: #eef1ed;
         --ink: #172019;
         --muted: #637064;
         --line: #d8dfd5;
         --primary: #315f45;
         --primary-2: #213e30;
         --accent: #b56f1f;
-        --blue: #285b8f;
         --code: #142017;
-        --shadow: 0 18px 44px rgba(20, 32, 23, 0.1);
+        --shadow: 0 10px 24px rgba(20, 32, 23, 0.06);
         --radius: 8px;
       }
 
@@ -47,24 +46,22 @@
       }
 
       header {
-        background:
-          linear-gradient(90deg, rgba(23, 32, 25, 0.93), rgba(23, 32, 25, 0.7)),
-          radial-gradient(circle at 82% 20%, rgba(181, 111, 31, 0.32), transparent 32%),
-          #172019;
-        color: #fff;
+        border-bottom: 1px solid var(--line);
+        background: var(--surface);
+        color: var(--ink);
       }
 
       .hero {
         display: grid;
         width: min(1120px, calc(100% - 36px));
         margin: 0 auto;
-        gap: 18px;
-        padding: 42px 0 30px;
+        gap: 10px;
+        padding: 26px 0 24px;
       }
 
       .eyebrow {
         margin: 0 0 10px;
-        color: #f2b868;
+        color: var(--muted);
         font-size: 0.78rem;
         font-weight: 850;
         letter-spacing: 0;
@@ -81,14 +78,14 @@
       h1 {
         max-width: 820px;
         margin: 0;
-        font-size: clamp(2.35rem, 6vw, 4.8rem);
+        font-size: clamp(1.8rem, 4vw, 2.65rem);
       }
 
       .hero-copy {
         max-width: 760px;
-        margin: 16px 0 0;
-        color: rgba(255, 255, 255, 0.82);
-        font-size: 1.08rem;
+        margin: 8px 0 0;
+        color: var(--muted);
+        font-size: 1rem;
       }
 
       .guide-shell {
@@ -109,8 +106,7 @@
       .sidebar-panel {
         border: 1px solid var(--line);
         border-radius: var(--radius);
-        background: rgba(255, 255, 255, 0.9);
-        box-shadow: var(--shadow);
+        background: var(--surface);
         padding: 14px;
       }
 
@@ -180,8 +176,7 @@
       .topic-section {
         border: 1px solid var(--line);
         border-radius: var(--radius);
-        background: rgba(255, 255, 255, 0.82);
-        box-shadow: var(--shadow);
+        background: var(--surface);
         padding: 28px;
       }
 
@@ -253,7 +248,6 @@
         border-left: 5px solid var(--primary);
         border-radius: var(--radius);
         background: var(--surface);
-        box-shadow: 0 8px 20px rgba(20, 32, 23, 0.06);
         margin: 16px 0;
         padding: 14px 16px;
       }
@@ -285,7 +279,6 @@
         border: 1px solid var(--line);
         border-radius: var(--radius);
         background: var(--surface);
-        box-shadow: var(--shadow);
         padding: 12px;
       }
 
@@ -365,7 +358,7 @@
 
       @media (max-width: 560px) {
         .hero {
-          padding: 30px 0 22px;
+          padding: 22px 0 18px;
         }
 
         h1 {
@@ -411,27 +404,27 @@
     <header>
       <div class="hero">
         <div>
-          <p class="eyebrow">Coolify operations guide</p>
-          <h1>Set up a new Coolify project without losing the thread.</h1>
+          <p class="eyebrow">Coolify</p>
+          <h1>Project setup notes</h1>
           <p class="hero-copy">
-            A reusable checklist for creating a project, connecting a repo, routing domains through Cloudflare, adding custom labels for subdomains, and wiring GitHub Actions to deploy through Coolify webhooks.
+            Steps for creating a Coolify app, routing hostnames through Cloudflare, using labels for subdomains, and deploying from GitHub Actions.
           </p>
         </div>
       </div>
     </header>
 
     <main class="guide-shell">
-      <aside class="sidebar" aria-label="Guide topics">
+      <aside class="sidebar" aria-label="Topics">
         <div class="sidebar-panel">
           <p class="sidebar-title">Topics</p>
-          <nav class="topic-nav" aria-label="Guide topics">
-            <button class="topic-button" type="button" data-topic="quick-flow"><strong>Quick Flow</strong><span>How the pieces fit</span></button>
-            <button class="topic-button" type="button" data-topic="new-project"><strong>New Project</strong><span>App, build pack, ports</span></button>
+          <nav class="topic-nav" aria-label="Topics">
+            <button class="topic-button" type="button" data-topic="quick-flow"><strong>Request path</strong><span>Traffic and deploy flow</span></button>
+            <button class="topic-button" type="button" data-topic="new-project"><strong>Project</strong><span>Build settings and ports</span></button>
             <button class="topic-button" type="button" data-topic="domains"><strong>Domains</strong><span>Cloudflare and labels</span></button>
-            <button class="topic-button" type="button" data-topic="actions"><strong>Auto Deploy</strong><span>Tokens and workflows</span></button>
-            <button class="topic-button" type="button" data-topic="servers"><strong>Servers</strong><span>SSH and private repos</span></button>
-            <button class="topic-button" type="button" data-topic="pages"><strong>GitHub Pages</strong><span>Publish this guide</span></button>
-            <button class="topic-button" type="button" data-topic="references"><strong>References</strong><span>Official docs</span></button>
+            <button class="topic-button" type="button" data-topic="actions"><strong>Deploy workflow</strong><span>Tokens and GitHub Actions</span></button>
+            <button class="topic-button" type="button" data-topic="servers"><strong>Servers</strong><span>SSH and repo access</span></button>
+            <button class="topic-button" type="button" data-topic="pages"><strong>GitHub Pages</strong><span>Publishing this doc</span></button>
+            <button class="topic-button" type="button" data-topic="references"><strong>References</strong><span>Coolify docs</span></button>
           </nav>
         </div>
       </aside>
@@ -439,11 +432,11 @@
       <div class="content-shell">
         <div class="mobile-topic-control">
           <label for="topicSelect">Topic</label>
-          <select id="topicSelect" aria-label="Guide topic">
-            <option value="quick-flow">Quick Flow</option>
-            <option value="new-project">New Project</option>
+          <select id="topicSelect" aria-label="Topic">
+            <option value="quick-flow">Request path</option>
+            <option value="new-project">Project</option>
             <option value="domains">Domains</option>
-            <option value="actions">Auto Deploy</option>
+            <option value="actions">Deploy workflow</option>
             <option value="servers">Servers</option>
             <option value="pages">GitHub Pages</option>
             <option value="references">References</option>
@@ -451,8 +444,8 @@
         </div>
 
       <section id="quick-flow" class="topic-section">
-        <h2>Quick Flow</h2>
-        <p>Use this as the mental model before touching settings. Coolify receives traffic from Cloudflare, routes it by hostname or path, builds the app from Git, and redeploys when GitHub Actions calls the deploy webhook.</p>
+        <h2>Request path</h2>
+        <p>Cloudflare receives public requests and forwards them to the local Coolify proxy. Coolify matches the hostname and path, then routes the request to the correct container. GitHub Actions can call a deploy webhook after checks pass.</p>
         <div class="flow" aria-label="Deployment flow">
           <div><strong>GitHub repo</strong><span>Source code and workflow</span></div>
           <div><strong>GitHub Actions</strong><span>Runs checks, calls webhook</span></div>
@@ -463,12 +456,12 @@
       </section>
 
       <section id="new-project" class="topic-section" hidden>
-        <h2>Create The Coolify Project</h2>
+        <h2>Create a Coolify project</h2>
         <ol>
-          <li>Create or choose a Coolify project and environment, usually something like <code>production</code>.</li>
+          <li>Create or choose a Coolify project and environment.</li>
           <li>Create a new resource for the application.</li>
           <li>Select the Git source. Public repositories can usually use a repo URL. Private repositories may need a GitHub App source or a deploy key.</li>
-          <li>Choose the branch to deploy, usually <code>main</code>.</li>
+          <li>Choose the branch to deploy.</li>
           <li>Set the build pack. <code>Nixpacks</code> is a good default for many Node, Python, and static frontend projects. Use Dockerfile or Docker Compose when the project already has one.</li>
           <li>Set the base directory if the app lives in a monorepo, for example <code>/frontend</code>, <code>/api</code>, or <code>/react-app</code>.</li>
           <li>Set install, build, and start commands only when Coolify does not detect them correctly.</li>
@@ -499,26 +492,26 @@ Container port: 3000</code></pre>
       </section>
 
       <section id="domains" class="topic-section" hidden>
-        <h2>Domains, Cloudflare, And Local IPs</h2>
+        <h2>Domains and Cloudflare</h2>
         <p>
-          Point Cloudflare at the local IP address of the machine doing the work, not just <code>localhost</code>. <code>localhost</code> can work when the tunnel runs on the same machine, but a LAN IP makes it obvious which box is receiving the traffic.
+          Point Cloudflare at the local IP address of the machine running the Coolify proxy. <code>localhost</code> can work when the tunnel runs on the same machine, but a LAN IP makes the target machine explicit.
         </p>
 
         <div class="note">
           Example: if the Coolify proxy is on <code>192.168.254.114</code>, Cloudflare Tunnel published application routes can point to <code>http://192.168.254.114:80</code>. Cloudflare still handles the public HTTPS edge.
         </div>
 
-        <h3>Cloudflare Route Shape</h3>
+        <h3>Cloudflare route shape</h3>
         <pre><code>example.com        -> http://192.168.254.114:80
 *.example.com      -> http://192.168.254.114:80
 api.example.com    -> http://192.168.254.114:80</code></pre>
 
         <p>Keep exact infrastructure hostnames above wildcard hostnames when route order matters. Common exact hostnames include <code>api</code>, <code>auth</code>, <code>coolify</code>, and <code>www</code>.</p>
 
-        <h3>Coolify Domain Field</h3>
+        <h3>Coolify domain field</h3>
         <p>Use the normal Coolify domain field for simple exact domains. If wildcard subdomains or path-based routing are awkward in the UI, use custom labels.</p>
 
-        <h3>Frontend Labels With Apex And Subdomains</h3>
+        <h3>Frontend labels with apex and subdomains</h3>
         <p>This pattern sends the base domain and all tenant/customer subdomains to one frontend app, while excluding infrastructure hosts and API paths.</p>
         <pre><code>traefik.enable=true
 traefik.http.middlewares.gzip.compress=true
@@ -528,7 +521,7 @@ traefik.http.routers.myapp-frontend.rule=(Host(`example.com`) || HostRegexp(`^.+
 traefik.http.routers.myapp-frontend.service=myapp-frontend
 traefik.http.services.myapp-frontend.loadbalancer.server.port=80</code></pre>
 
-        <h3>Optional Caddy Labels For Exact Hosts</h3>
+        <h3>Optional Caddy labels for exact hosts</h3>
         <p>If Coolify generated Caddy labels for exact hosts, keep them exact and repeat them for known domains. Use Traefik <code>HostRegexp</code> for broad wildcard dispatch.</p>
         <pre><code>caddy_0.encode=zstd gzip
 caddy_0.handle_path.0_reverse_proxy={{upstreams 80}}
@@ -546,7 +539,7 @@ caddy_1=http://app.example.com
 
 caddy_ingress_network=coolify</code></pre>
 
-        <h3>API Labels</h3>
+        <h3>API labels</h3>
         <p>This pattern sends <code>api.example.com</code> and same-origin tenant API calls like <code>tenant.example.com/api</code> to the backend.</p>
         <pre><code>traefik.enable=true
 traefik.http.middlewares.gzip.compress=true
@@ -562,10 +555,10 @@ traefik.http.services.myapp-api.loadbalancer.server.port=3000</code></pre>
       </section>
 
       <section id="actions" class="topic-section" hidden>
-        <h2>Enable GitHub Actions Auto Deploy</h2>
-        <p>Coolify can redeploy when GitHub Actions calls the app's deploy webhook. This is useful when you want GitHub to run checks first, then tell Coolify to pull and deploy.</p>
+        <h2>GitHub Actions deploy workflow</h2>
+        <p>Use GitHub Actions to run checks, then call the Coolify deploy webhook.</p>
 
-        <h3>Create The Coolify Deploy Token</h3>
+        <h3>Create the Coolify deploy token</h3>
         <ol>
           <li>Open Coolify.</li>
           <li>Go to <code>Keys & Tokens</code>.</li>
@@ -574,7 +567,7 @@ traefik.http.services.myapp-api.loadbalancer.server.port=3000</code></pre>
           <li>Copy the token once and store it in GitHub Actions secrets.</li>
         </ol>
 
-        <h3>Copy The Deploy Webhook</h3>
+        <h3>Copy the deploy webhook</h3>
         <ol>
           <li>Open the Coolify application.</li>
           <li>Go to <code>Webhooks</code>.</li>
@@ -586,12 +579,12 @@ traefik.http.services.myapp-api.loadbalancer.server.port=3000</code></pre>
           For this environment, Cloudflare points <code>coolify.bensonhub.com</code> at the Coolify server. If Coolify shows a webhook like <code>http://75.89.161.110:8000/api/v1/deploy?uuid=abc&amp;force=false</code>, store it in GitHub as <code>https://coolify.bensonhub.com/api/v1/deploy?uuid=abc&amp;force=false</code>.
         </div>
 
-        <h3>Add GitHub Repository Secrets</h3>
+        <h3>Add GitHub repository secrets</h3>
         <p>In the target repository, go to <code>Settings</code>, <code>Secrets and variables</code>, <code>Actions</code>, then add:</p>
         <pre><code>COOLIFY_WEBHOOK=https://coolify.bensonhub.com/api/v1/deploy?uuid=...&amp;force=false
 COOLIFY_TOKEN=the-deploy-token-from-coolify</code></pre>
 
-        <h3>Add The Workflow</h3>
+        <h3>Add the workflow</h3>
         <p>Create <code>.github/workflows/coolify-deploy.yml</code> in the app repository.</p>
         <pre><code>name: Coolify Deploy
 
@@ -628,10 +621,10 @@ jobs:
       </section>
 
       <section id="servers" class="topic-section" hidden>
-        <h2>Add A New Server To Coolify</h2>
-        <p>Adding a server requires SSH access from Coolify to the new server. Make sure SSH is installed, running, reachable, and configured for key authentication.</p>
+        <h2>Add a server</h2>
+        <p>Coolify needs SSH access to the server. SSH must be installed, running, reachable, and configured for key authentication.</p>
 
-        <h3>SSH Key Setup</h3>
+        <h3>SSH key setup</h3>
         <ol>
           <li>In Coolify, open <code>Keys & Tokens</code>, then <code>Private Keys</code>.</li>
           <li>Create or choose a private key for the server connection. This key is different from API deploy tokens.</li>
@@ -650,7 +643,7 @@ sudo chmod 600 /root/.ssh/authorized_keys</code></pre>
           API tokens are made under <code>API Tokens</code>. Server SSH keys are made under <code>Private Keys</code>. They solve different problems.
         </div>
 
-        <h3>Private Repositories</h3>
+        <h3>Private repositories</h3>
         <p>Private repo deployments may require a new source in Coolify. Use a GitHub App source when you want broader GitHub integration, or a deploy key when you only want Coolify to read one repository.</p>
 
         <ul>
@@ -661,9 +654,9 @@ sudo chmod 600 /root/.ssh/authorized_keys</code></pre>
       </section>
 
       <section id="pages" class="topic-section" hidden>
-        <h2>Deploy This Guide To GitHub Pages</h2>
+        <h2>Publish with GitHub Pages</h2>
         <ol>
-          <li>Create a GitHub repository for this guide.</li>
+          <li>Create a GitHub repository for these notes.</li>
           <li>Push this folder to the repository.</li>
           <li>In GitHub, go to <code>Settings</code>, <code>Pages</code>.</li>
           <li>Set the source to <code>GitHub Actions</code>.</li>
@@ -682,9 +675,6 @@ sudo chmod 600 /root/.ssh/authorized_keys</code></pre>
         </ul>
       </section>
 
-      <footer>
-        <p>Keep this guide generic. Put project-specific domains, ports, UUIDs, and secrets in each repository's private notes or GitHub Actions secrets.</p>
-      </footer>
       </div>
     </main>
     <script>

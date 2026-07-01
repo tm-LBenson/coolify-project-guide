@@ -1,8 +1,8 @@
-# Coolify Project Setup Guide
+# Coolify Setup Notes
 
-This is a static GitHub Pages-ready guide for setting up new Coolify projects.
+Static GitHub Pages documentation for setting up Coolify projects.
 
-## Deploy To GitHub Pages
+## Publish To GitHub Pages
 
 1. Create a GitHub repository.
 2. Push this folder to the repository.
@@ -14,6 +14,6 @@ The included `.github/workflows/pages.yml` workflow publishes `index.html`.
 
 ## Included
 
-- `index.html`: the guide site.
-- `examples/coolify-deploy.yml`: a copy-ready workflow for app repos that deploy through Coolify.
-- `.github/workflows/pages.yml`: a workflow for publishing this guide to GitHub Pages.
+- `index.html`: the documentation page.
+- `examples/coolify-deploy.yml`: example workflow for app repos that deploy through Coolify.
+- `.github/workflows/pages.yml`: workflow for publishing this documentation to GitHub Pages.
